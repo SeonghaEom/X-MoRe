@@ -149,8 +149,7 @@ def test_time_adapt_eval(val_loader, model, cap_cache, optimizer=None, optim_sta
             images = torch.cat(images, dim=0)
         else: image = images.cuda(args.gpu, non_blocking=True)
         target = target.cuda(args.gpu, non_blocking=True)
-        # retrieved_Caption = cap_cache.__getitem__(c_idx.item(), imagepath[0], args.retrieve_K)
-        retrieved_Caption = None
+        retrieved_Caption = cap_cache.__getitem__(c_idx.item(), imagepath[0], args.retrieve_K)
         if retrieved_Caption == None:
             cnt_empty +=1 
             continue
